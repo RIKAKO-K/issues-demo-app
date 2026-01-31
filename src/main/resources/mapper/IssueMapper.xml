@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.demo.domain.issue.IssueMapper">
+    <select id="findAll" resultType="com.example.demo.domain.issue.IssueEntity">
+        SELECT
+            id,
+            summary,
+            description
+        FROM issues
+    </select>
+
+    <select id="findById" parameterType="long" resultType="com.example.demo.domain.issue.IssueEntity">
+        SELECT
+            id,
+            summary,
+            description
+        FROM issues WHERE id = #{issueId}
+    </select>
+
+    <insert id="insert" parameterType="com.example.demo.domain.issue.IssueEntity" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO issues (summary, description)
+        VALUES (
+            #{summary},
+            #{description}
+        )
+    </insert>
+</mapper>
